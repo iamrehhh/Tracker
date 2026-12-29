@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aim — Personal Goal Tracker, Planner & Journal
 
-## Getting Started
+A single connected personal system linking **Life Vision → Yearly Resolutions → Monthly Milestones → Weekly Targets → Daily Tasks**, with all progress derived strictly from recorded logs.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework**: Next.js 16 (App Router) + TypeScript
+- **Styling**: Tailwind CSS
+- **Database & Auth**: PostgreSQL + Drizzle ORM + Supabase Auth (**Google Sign-In only**)
+- **Validation & State**: Zod + TanStack Query
+- **Dates & Timezones**: `date-fns` + `@date-fns/tz` (`Asia/Kolkata` default, configurable)
+- **Testing**: Vitest + PGlite + Playwright
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Configure environment variables**:
+   Copy `.env.example` to `.env.local` and fill in your Supabase project details:
+   ```bash
+   cp .env.example .env.local
+   ```
+   In your Supabase dashboard:
+   - Enable **Google** under **Authentication → Providers** and add `http://localhost:3000/auth/callback` to **Redirect URLs**.
 
-## Learn More
+3. **Run database migrations & RLS policies**:
+   ```bash
+   npm run db:migrate
+   ```
+   Then run `drizzle/supabase_rls.sql` in your Supabase SQL Editor to enable Row Level Security (`auth.uid() = user_id`), GIN full-text indexes, and `updated_at` triggers.
 
-To learn more about Next.js, take a look at the following resources:
+4. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Testing & Verification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Unit & PostgreSQL schema tests (Vitest + PGlite):
+  ```bash
+  npm test
+  ```
+- Typecheck & Lint:
+  ```bash
+  npm run typecheck && npm run lint
+  ```
+- End-to-end tests (Playwright):
+  ```bash
+  npm run test:e2e
+  ```

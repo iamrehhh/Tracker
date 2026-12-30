@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Aim — Personal Goal Tracker, Planner & Journal',
-    short_name: 'Aim',
+    name: 'Go Tracky — Personal Goal Tracker, Planner & Journal',
+    short_name: 'Go Tracky',
     description:
       'Connect your Life Vision, Yearly Goals, Daily Tasks, Habits, and Journal in one calm workspace.',
     start_url: '/today',

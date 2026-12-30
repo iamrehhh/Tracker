@@ -70,7 +70,7 @@ export async function loadDemoDataForUser(userId: string, profile: UserProfile) 
       .values({
         userId,
         year: currentYear,
-        title: 'Launch personal Aim product',
+        title: 'Launch personal Go Tracky product',
         description: 'Ship MVP and use it daily.',
         category: 'career',
         type: 'milestone',

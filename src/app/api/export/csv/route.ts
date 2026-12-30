@@ -12,7 +12,7 @@ export async function GET() {
   return new NextResponse(csv, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': `attachment; filename="aim-task-logs-${dateTag}.csv"`,
+      'Content-Disposition': `attachment; filename="gotracky-task-logs-${dateTag}.csv"`,
     },
   });
 }

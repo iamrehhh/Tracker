@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Aim Phase 4 — Habits, Analytics & Focus Protection', () => {
+test.describe('Go Tracky Phase 4 — Habits, Analytics & Focus Protection', () => {
   test('protects /habits, /analytics, and Phase 4 APIs', async ({ page, request }) => {
     const habitsApi = await request.get('/api/habits');
     expect([401, 503]).toContain(habitsApi.status());

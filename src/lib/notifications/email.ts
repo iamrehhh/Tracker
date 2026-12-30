@@ -23,7 +23,7 @@ export async function sendEmailWithRetry(params: {
     return { ok: false, skippedReason: 'RESEND_API_KEY not configured' };
   }
 
-  const from = process.env.EMAIL_FROM || 'Aim <noreply@aim.local>';
+  const from = process.env.EMAIL_FROM || 'Go Tracky <noreply@gotracky.local>';
   const maxAttempts = params.maxAttempts ?? 3;
   let lastError = 'Unknown email error';
 

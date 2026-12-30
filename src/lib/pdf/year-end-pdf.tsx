@@ -96,7 +96,7 @@ export function YearEndReportPdfDocument({
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>
           <Text style={styles.title}>
-            Aim — {report.year} Year-End Report
+            Go Tracky — {report.year} Year-End Report
           </Text>
           <Text style={styles.subtitle}>
             Prepared for {userName} · Generated {report.todayDate} ·{' '}

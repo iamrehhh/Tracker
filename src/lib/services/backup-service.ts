@@ -256,7 +256,7 @@ export async function exportTasksAndLogsCsv(userId: string): Promise<string> {
 }
 
 /**
- * Imports a validated Aim JSON backup scoped strictly to `userId` with fresh remapped UUIDs.
+ * Imports a validated Go Tracky JSON backup scoped strictly to `userId` with fresh remapped UUIDs.
  */
 export async function importUserBackupJson(
   userId: string,

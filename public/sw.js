@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aim-offline-v1';
+const CACHE_NAME = 'gotracky-offline-v1';
 const OFFLINE_SHELL_URLS = ['/today', '/inbox'];
 
 self.addEventListener('install', (event) => {
@@ -74,10 +74,10 @@ self.addEventListener('push', (event) => {
   try {
     payload = event.data.json();
   } catch {
-    payload = { title: 'Aim Reminder', body: event.data.text() };
+    payload = { title: 'Go Tracky Reminder', body: event.data.text() };
   }
 
-  const title = payload.title || 'Aim';
+  const title = payload.title || 'Go Tracky';
   const options = {
     body: payload.body || '',
     icon: '/icons/icon-192.png',

@@ -24,7 +24,7 @@ export default function HomePage() {
     <Suspense
       fallback={
         <div className="min-h-dvh flex items-center justify-center bg-background text-sm text-muted-foreground">
-          Opening Aim...
+          Opening Go Tracky...
         </div>
       }
     >

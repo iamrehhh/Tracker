@@ -136,7 +136,7 @@ export function OnboardingWizard({
         body: JSON.stringify({ onboardingCompleted: true }),
       });
 
-      toast.success('Welcome to Aim');
+      toast.success('Welcome to Go Tracky');
       router.push('/today');
       router.refresh();
     } catch {

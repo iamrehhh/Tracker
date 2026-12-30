@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Aim Phase 2 — Planning Routes & Cron Security', () => {
+test.describe('Go Tracky Phase 2 — Planning Routes & Cron Security', () => {
   test('protects /calendar, /inbox, and /api/cron/dispatch', async ({ page, request }) => {
     // Cron endpoint must reject missing/invalid Bearer secret
     const cronRes = await request.get('/api/cron/dispatch');

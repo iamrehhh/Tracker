@@ -91,7 +91,7 @@ export function FocusTimerWidget({
           }.`,
         );
         if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-          new Notification('Aim Focus Timer Complete', {
+          new Notification('Go Tracky Focus Timer Complete', {
             body: session.taskTitle
               ? `Great work on "${session.taskTitle}"! Take a ${defaultBreakMinutes}m break.`
               : `Session finished! Take a ${defaultBreakMinutes}m break.`,

@@ -420,7 +420,7 @@ export function SettingsForm({ initialProfile }: { initialProfile: UserProfile }
           <CardTitle>Data Export & Backup</CardTitle>
           <CardDescription>
             Export your complete data as JSON, task logs as CSV, Year-End Report as PDF, or restore
-            from an Aim JSON backup.
+            from a Go Tracky JSON backup.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-3">
@@ -479,7 +479,7 @@ export function SettingsForm({ initialProfile }: { initialProfile: UserProfile }
       <Dialog
         open={deleteDialogOpen}
         onClose={() => setDeleteDialogOpen(false)}
-        title="Delete your Aim account?"
+        title="Delete your Go Tracky account?"
         description="This permanently deletes your life vision, goals, tasks, logs, and reviews. This action cannot be undone."
       >
         <div className="flex justify-end gap-3 mt-4">

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Aim Phase 1 — Auth Protection & Login UI', () => {
+test.describe('Go Tracky Phase 1 — Auth Protection & Login UI', () => {
   test('renders Google Sign-In only on /login and protects app & API routes', async ({
     page,
     request,
@@ -9,7 +9,7 @@ test.describe('Aim Phase 1 — Auth Protection & Login UI', () => {
     expect(healthRes.ok()).toBeTruthy();
     const healthJson = await healthRes.json();
     expect(healthJson.ok).toBe(true);
-    expect(healthJson.app).toBe('aim');
+    expect(healthJson.app).toBe('gotracky');
 
     // Protected API rejects unauthenticated access
     const goalsApiRes = await request.get('/api/goals');

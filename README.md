@@ -1,4 +1,4 @@
-# Aim — Personal Goal Tracker, Planner & Journal
+# Go Tracky — Personal Goal Tracker, Planner & Journal
 
 A single connected personal system linking **Life Vision → Yearly Resolutions → Monthly Milestones → Weekly Targets → Daily Tasks**, with all progress derived strictly from recorded logs.
 

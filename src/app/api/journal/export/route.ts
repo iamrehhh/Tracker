@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse(md, {
       headers: {
         'Content-Type': 'text/markdown; charset=utf-8',
-        'Content-Disposition': `attachment; filename="aim-journal-${todayStr}.md"`,
+        'Content-Disposition': `attachment; filename="gotracky-journal-${todayStr}.md"`,
       },
     });
   }
@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse(JSON.stringify(data.entries, null, 2), {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Content-Disposition': `attachment; filename="aim-journal-${todayStr}.json"`,
+      'Content-Disposition': `attachment; filename="gotracky-journal-${todayStr}.json"`,
     },
   });
 }

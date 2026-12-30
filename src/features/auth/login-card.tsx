@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Target, ShieldCheck, AlertCircle } from 'lucide-react';
+import { ShieldCheck, AlertCircle } from 'lucide-react';
+import { BrandLogo } from '@/components/shared/brand-logo';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 
 interface LoginCardProps {
@@ -54,16 +55,13 @@ export function LoginCard({ supabaseConfigured }: LoginCardProps) {
 
   return (
     <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-          <Target className="h-6 w-6" aria-hidden="true" />
-        </div>
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">Aim</h1>
-          <p className="text-sm text-muted-foreground">
-            Life Vision · Yearly Goals · Daily Execution
-          </p>
-        </div>
+      <div className="flex flex-col items-start gap-2.5 mb-6">
+        <h1>
+          <BrandLogo size="lg" />
+        </h1>
+        <p className="text-sm text-muted-foreground tracking-wide">
+          Life Vision · Yearly Goals · Daily Execution
+        </p>
       </div>
 
       <p className="text-sm text-muted-foreground leading-relaxed mb-6">

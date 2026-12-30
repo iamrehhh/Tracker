@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse(new Uint8Array(buffer), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename="aim-year-end-report-${year}.pdf"`,
+      'Content-Disposition': `attachment; filename="gotracky-year-end-report-${year}.pdf"`,
     },
   });
 }

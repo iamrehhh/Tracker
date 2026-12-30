@@ -23,6 +23,7 @@ import {
   Target,
   X,
 } from 'lucide-react';
+import { BrandLogo } from '@/components/shared/brand-logo';
 import { FocusTimerWidget } from '@/components/layout/focus-timer-widget';
 import { GlobalQuickAdd } from '@/components/layout/global-quick-add';
 import { NotificationCenter } from '@/components/layout/notification-center';
@@ -111,12 +112,10 @@ export function AppShell({ children, user }: AppShellProps) {
         <div className="flex items-center justify-between px-4 h-16 border-b border-border">
           <Link
             href="/today"
-            className="flex items-center gap-2.5 font-semibold tracking-tight text-foreground"
+            aria-label="Go Tracky home"
+            className="flex items-center min-w-0"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shrink-0">
-              <Target className="h-4 w-4" aria-hidden="true" />
-            </div>
-            {!collapsed && <span className="text-lg">Aim</span>}
+            <BrandLogo size="md" showText={!collapsed} />
           </Link>
           <div className="flex items-center gap-1">
             {!collapsed && <NotificationCenter todayDate={user.todayDate} />}
@@ -222,11 +221,8 @@ export function AppShell({ children, user }: AppShellProps) {
       <div className="flex-1 flex flex-col min-w-0 pb-20 md:pb-0">
         {/* Mobile Top Bar */}
         <header className="md:hidden sticky top-0 z-30 flex items-center justify-between h-14 px-4 border-b border-border bg-card/90 backdrop-blur-xs">
-          <Link href="/today" className="flex items-center gap-2 font-semibold">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Target className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <span>Aim</span>
+          <Link href="/today" aria-label="Go Tracky home" className="flex items-center">
+            <BrandLogo size="sm" />
           </Link>
           <div className="flex items-center gap-1">
             <FocusTimerWidget

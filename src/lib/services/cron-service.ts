@@ -92,7 +92,7 @@ export async function runScheduledDispatch(now = new Date()): Promise<CronRunSum
 
       if ((r.channel === 'push' || r.channel === 'both') && user.settings.pushReminders) {
         await sendWebPushToUser(user.id, {
-          title: 'Aim Reminder',
+          title: 'Go Tracky Reminder',
           body: r.title,
           actionUrl: r.linkedTaskId ? '/today' : '/calendar',
           reminderId: r.id,
@@ -102,9 +102,9 @@ export async function runScheduledDispatch(now = new Date()): Promise<CronRunSum
       if ((r.channel === 'email' || r.channel === 'both') && user.settings.emailReminders) {
         await sendEmailWithRetry({
           to: user.email,
-          subject: `Aim Reminder: ${r.title}`,
+          subject: `Go Tracky Reminder: ${r.title}`,
           text: `Reminder: ${r.title}`,
-          html: `<p><strong>Reminder:</strong> ${r.title}</p><p><a href="${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}/today">Open Aim</a></p>`,
+          html: `<p><strong>Reminder:</strong> ${r.title}</p><p><a href="${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}/today">Open Go Tracky</a></p>`,
         });
       }
 
@@ -194,8 +194,8 @@ export async function runScheduledDispatch(now = new Date()): Promise<CronRunSum
           if (user.settings.eodEmailSummary) {
             await sendEmailWithRetry({
               to: user.email,
-              subject: `Aim End-of-Day Summary — ${todayStr}`,
-              text: `${summaryBody} Review & choose rollover tasks in Aim.`,
+              subject: `Go Tracky End-of-Day Summary — ${todayStr}`,
+              text: `${summaryBody} Review & choose rollover tasks in Go Tracky.`,
               html: `<p><strong>End-of-Day Summary (${todayStr})</strong></p><p>${summaryBody}</p><p><a href="${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}/reviews?date=${todayStr}">Review & Rollover Tasks</a></p>`,
             });
           }

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Aim Phase 5 — PWA, Security Headers & Export Protection', () => {
+test.describe('Go Tracky Phase 5 — PWA, Security Headers & Export Protection', () => {
   test('serves PWA manifest, service worker, icons, security headers, and protects export endpoints', async ({
     page,
     request,
@@ -9,7 +9,7 @@ test.describe('Aim Phase 5 — PWA, Security Headers & Export Protection', () =>
     const manifestRes = await request.get('/manifest.webmanifest');
     expect(manifestRes.ok()).toBeTruthy();
     const manifest = await manifestRes.json();
-    expect(manifest.short_name).toBe('Aim');
+    expect(manifest.short_name).toBe('Go Tracky');
     expect(manifest.start_url).toBe('/today');
 
     const swRes = await request.get('/sw.js');

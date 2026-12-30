@@ -12,7 +12,7 @@ export async function GET() {
   return new NextResponse(JSON.stringify(backup, null, 2), {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Content-Disposition': `attachment; filename="aim-backup-${dateTag}.json"`,
+      'Content-Disposition': `attachment; filename="gotracky-backup-${dateTag}.json"`,
     },
   });
 }

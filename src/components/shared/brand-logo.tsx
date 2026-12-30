@@ -86,9 +86,11 @@ export function BrandMark({
 
 export function BrandWordmark({
   size = 'md',
+  tone = 'default',
   className,
 }: {
   size?: BrandSize;
+  tone?: 'default' | 'inverted';
   className?: string;
 }) {
   return (
@@ -99,8 +101,20 @@ export function BrandWordmark({
         className,
       )}
     >
-      <span className="font-semibold text-foreground">Go</span>
-      <span className="ml-[0.18em] font-medium italic text-primary tracking-[-0.015em]">
+      <span
+        className={cn(
+          'font-semibold',
+          tone === 'inverted' ? 'text-white' : 'text-foreground',
+        )}
+      >
+        Go
+      </span>
+      <span
+        className={cn(
+          'ml-[0.18em] font-medium italic tracking-[-0.015em]',
+          tone === 'inverted' ? 'text-teal-200' : 'text-primary',
+        )}
+      >
         Tracky
       </span>
     </span>
@@ -109,17 +123,19 @@ export function BrandWordmark({
 
 export function BrandLogo({
   size = 'md',
+  tone = 'default',
   showText = true,
   className,
 }: {
   size?: BrandSize;
+  tone?: 'default' | 'inverted';
   showText?: boolean;
   className?: string;
 }) {
   return (
     <span className={cn('inline-flex items-center', GAP_CLASSES[size], className)}>
       <BrandMark size={MARK_SIZE_PX[size]} className="shadow-xs rounded-[25%]" />
-      {showText && <BrandWordmark size={size} />}
+      {showText && <BrandWordmark size={size} tone={tone} />}
     </span>
   );
 }
